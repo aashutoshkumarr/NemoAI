@@ -1,24 +1,48 @@
 {
   "expo": {
-    "name": "NemoAI",
-    "slug": "NemoAI",
+    "name": "Nemo AI",
+    "slug": "nemo-ai",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nemoai.app"
     },
     "android": {
+      "package": "com.nemoai.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+        "backgroundColor": "#0B132B",
+        "foregroundImage": "./assets/images/adaptive-foreground.png"
+      },
+      "permissions": []
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/images/icon.png"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0B132B",
+          "image": "./assets/images/icon.png",
+          "imageWidth": 200
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/icon.png",
+          "color": "#2A9D8F"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "681413ff-907d-4ff0-b4b1-d8d76d6f3caa"
+      }
     }
   }
 }

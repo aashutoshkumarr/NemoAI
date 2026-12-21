@@ -1,0 +1,286 @@
+import { daysAgoISO } from '../utils/currency';
+
+export function buildWelcomeMessage() {
+  return {
+    id: 'msg_welcome',
+    role: 'assistant',
+    text: "Hey! I'm Nemo — **Your Money, Understood.**\n\nAsk me anything about your real numbers, or ask me to update your budget/goals with your permission:\n• \"How much am I spending on subscriptions?\"\n• \"Am I spending more than I earn?\"\n• \"Eating out ka budget ₹3,000 kar do\"\n• \"Mujhe ₹20,000 save karne hain. Help me plan.\"",
+    timestamp: new Date().toISOString(),
+    source: 'local-engine',
+    mood: 'happy',
+  };
+}
+
+export function buildDemoState(currency = 'INR') {
+  const isINR = currency === 'INR';
+  const m = isINR ? 1 : 0.012;
+  const r = (val) => (isINR ? Math.round(val) : Math.max(5, Math.round((val * m) / 5) * 5));
+
+  const starterConvoId = 'conv_welcome';
+
+  return {
+    profile: {
+      name: 'Ashutosh',
+      email: 'demo@nemoai.app',
+      age: '24',
+      employment: 'Salaried',
+      occupation: 'Product Designer',
+      currency,
+      monthlyIncome: r(75000),
+      primaryIncomeSource: 'Salary',
+      additionalIncome: r(12000),
+      payFrequency: 'Monthly',
+      fixedExpenses: r(24000),
+      totalDebt: r(18000),
+      monthlyDebtRepayment: r(3000),
+      currentSavings: r(145000),
+      commitments: 'Rent, Wi-Fi & SIP',
+      selectedGoals: ['Build savings', 'Reduce unnecessary spending'],
+      challenges: ['Spending more than planned'],
+      financialChallenge: 'Reducing weekend food & shopping spend',
+      primaryGoal: 'Emergency Fund',
+      onboardingCompleted: true,
+    },
+    notificationPrefs: {
+      budgetReminders: true,
+      savingsReminders: true,
+      spendingAlerts: true,
+      monthlySummary: true,
+    },
+    onboardingDraft: {
+      step: 0,
+      voiceIndex: 0,
+      answers: {},
+    },
+    transactions: [
+      {
+        id: 'tx_1',
+        title: 'Monthly Salary Credit',
+        amount: r(75000),
+        type: 'income',
+        category: 'Salary',
+        frequency: 'Monthly',
+        date: daysAgoISO(17),
+        source: 'manual',
+        notes: 'Direct bank transfer',
+      },
+      {
+        id: 'tx_2',
+        title: 'Apartment Rent',
+        amount: r(18000),
+        type: 'expense',
+        category: 'Bills',
+        date: daysAgoISO(15),
+        source: 'manual',
+        notes: 'Monthly rent payment',
+      },
+      {
+        id: 'tx_3',
+        title: 'FreshMart Groceries',
+        amount: r(4850),
+        type: 'expense',
+        category: 'Groceries',
+        date: daysAgoISO(11),
+        source: 'manual',
+        notes: 'Monthly kitchen restock',
+      },
+      {
+        id: 'tx_4',
+        title: 'Swiggy Dinner & Coffee',
+        amount: r(1650),
+        type: 'expense',
+        category: 'Food',
+        date: daysAgoISO(10),
+        source: 'manual',
+        notes: 'Last week takeout',
+      },
+      {
+        id: 'tx_5',
+        title: 'Freelance UI Sprint',
+        amount: r(12000),
+        type: 'income',
+        category: 'Freelance',
+        frequency: 'One-time',
+        date: daysAgoISO(9),
+        source: 'manual',
+        notes: 'Landing page design',
+      },
+      {
+        id: 'tx_sub_1',
+        title: 'Netflix Standard Plan',
+        amount: r(649),
+        type: 'expense',
+        category: 'Subscriptions',
+        date: daysAgoISO(7),
+        source: 'manual',
+        notes: 'Recurring monthly',
+      },
+      {
+        id: 'tx_6',
+        title: 'Electricity & Fiber Bill',
+        amount: r(2850),
+        type: 'expense',
+        category: 'Bills',
+        date: daysAgoISO(6),
+        source: 'manual',
+        notes: 'Auto-debit utilities',
+      },
+      {
+        id: 'tx_sub_2',
+        title: 'Spotify & Cloud Storage',
+        amount: r(349),
+        type: 'expense',
+        category: 'Subscriptions',
+        date: daysAgoISO(5),
+        source: 'manual',
+        notes: 'Recurring monthly',
+      },
+      {
+        id: 'tx_7',
+        title: 'Myntra Sneakers',
+        amount: r(3200),
+        type: 'expense',
+        category: 'Shopping',
+        date: daysAgoISO(4),
+        source: 'manual',
+        notes: 'Running shoes',
+      },
+      {
+        id: 'tx_8',
+        title: 'Uber & Metro Commute',
+        amount: r(1450),
+        type: 'expense',
+        category: 'Transport',
+        date: daysAgoISO(3),
+        source: 'manual',
+        notes: 'Weekly rides',
+      },
+      {
+        id: 'tx_9',
+        title: 'Blue Tokai Cafe',
+        amount: r(520),
+        type: 'expense',
+        category: 'Food',
+        date: daysAgoISO(2),
+        source: 'manual',
+        notes: 'Latte and croissant',
+      },
+      {
+        id: 'tx_10',
+        title: 'Home-Cooked Lunch Bowl',
+        amount: r(480),
+        type: 'expense',
+        category: 'Food',
+        date: daysAgoISO(1),
+        source: 'manual',
+        notes: 'Quick salad & juice',
+      },
+    ],
+    budgets: [
+      { id: 'bd_1', category: 'Food', limit: r(6000) },
+      { id: 'bd_2', category: 'Groceries', limit: r(8000) },
+      { id: 'bd_3', category: 'Transport', limit: r(4000) },
+      { id: 'bd_4', category: 'Bills', limit: r(24000) },
+      { id: 'bd_5', category: 'Shopping', limit: r(5000) },
+      { id: 'bd_6', category: 'Subscriptions', limit: r(1500) },
+    ],
+    goals: [
+      {
+        id: 'gl_1',
+        title: 'Emergency Fund',
+        target: r(200000),
+        current: r(145000),
+        deadline: 'Jun 2027',
+        icon: 'shield-checkmark',
+        color: '#2A9D8F',
+      },
+      {
+        id: 'gl_2',
+        title: 'MacBook Upgrade',
+        target: r(120000),
+        current: r(42000),
+        deadline: 'Nov 2027',
+        icon: 'laptop',
+        color: '#2C6E91',
+      },
+      {
+        id: 'gl_3',
+        title: 'Goa Weekend Trip',
+        target: r(25000),
+        current: r(18500),
+        deadline: 'Mar 2027',
+        icon: 'airplane',
+        color: '#E07A5F',
+      },
+    ],
+    reminders: [
+      {
+        id: 'rm_1',
+        title: 'Credit Card Bill Due',
+        dueDate: '25 Dec',
+        amount: r(6400),
+        completed: false,
+      },
+      {
+        id: 'rm_2',
+        title: 'SIP Mutual Fund Auto-Debit',
+        dueDate: '01 Jan',
+        amount: r(5000),
+        completed: false,
+      },
+      {
+        id: 'rm_3',
+        title: 'Rent Transfer',
+        dueDate: '05 Jan',
+        amount: r(18000),
+        completed: false,
+      },
+    ],
+    statements: [],
+    activeConversationId: starterConvoId,
+    conversations: [
+      {
+        id: starterConvoId,
+        title: 'Monthly Budget Check-In',
+        updatedAt: new Date().toISOString(),
+        messages: [buildWelcomeMessage()],
+      },
+      {
+        id: 'conv_subs',
+        title: 'Subscriptions Review',
+        updatedAt: new Date(Date.now() - 86400000).toISOString(),
+        messages: [
+          {
+            id: 'msg_s1',
+            role: 'user',
+            text: 'How much am I spending on subscriptions?',
+            timestamp: new Date(Date.now() - 86400000).toISOString(),
+          },
+          {
+            id: 'msg_s2',
+            role: 'assistant',
+            text: `You currently have **2 recurring subscriptions** totaling **${isINR ? '₹998' : '$12'}/month**:\n\n• Netflix Standard Plan (${isINR ? '₹649' : '$8'})\n• Spotify & Cloud Storage (${isINR ? '₹349' : '$4'})\n\nEverything stays within your monthly Subscriptions budget!`,
+            timestamp: new Date(Date.now() - 86300000).toISOString(),
+            source: 'local-engine',
+            mood: 'thoughtful',
+          },
+        ],
+      },
+    ],
+    chatHistory: [buildWelcomeMessage()],
+  };
+}
+
+export function buildSampleStatementTransactions(currency = 'INR') {
+  const isINR = currency === 'INR';
+  const r = (v) => (isINR ? v : Math.max(4, Math.round(v * 0.012)));
+
+  return [
+    { id: 'st_1', title: 'ZOMATO ORDER #4812', amount: r(780), type: 'expense', category: 'Food', date: daysAgoISO(2), selected: true },
+    { id: 'st_2', title: 'AMAZON PAY INDIA', amount: r(2399), type: 'expense', category: 'Shopping', date: daysAgoISO(4), selected: true },
+    { id: 'st_3', title: 'YOUTUBE PREMIUM', amount: r(149), type: 'expense', category: 'Subscriptions', date: daysAgoISO(6), selected: true },
+    { id: 'st_4', title: 'APOLLO PHARMACY', amount: r(520), type: 'expense', category: 'Health', date: daysAgoISO(9), selected: true },
+    { id: 'st_5', title: 'UPI/REFUND/FLIPKART', amount: r(1150), type: 'income', category: 'Other', date: daysAgoISO(10), selected: true },
+    { id: 'st_6', title: 'HPCL FUEL STATION', amount: r(1600), type: 'expense', category: 'Transport', date: daysAgoISO(12), selected: true },
+  ];
+}
