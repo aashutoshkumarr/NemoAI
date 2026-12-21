@@ -223,6 +223,63 @@ eas build --platform android --profile preview
 - [Setup & Demo Walkthrough Script](./SETUP_AND_DEMO_GUIDE.md)
 - [Contributing Guidelines](./CONTRIBUTING.md)
 
+---
+
+## About Nemo AI
+
+**Most people earn a paycheck every month — yet still struggle to answer three simple questions:** *Where did my money go? How much can I safely spend today? And how do I hit my savings goals without feeling overwhelmed?*
+
+**Nemo AI** was designed to solve that gap without turning personal finance into another spreadsheet. Instead of burying users under dense charts and endless forms, Nemo brings together a **calm, human-centered mobile experience**, **voice-first onboarding**, **bank statement intelligence**, and an **animated AI companion** that speaks your language (English & Hinglish) and always asks before taking action.
+
+### Product Philosophy
+
+1. **Clarity over Clutter** — Actual figures, calculated balances, and estimates are explicitly labeled so users always know what they are looking at.
+2. **Trust by Design** — Every mutating AI action shows a clear `Before → Proposed` impact preview, requires explicit user confirmation, and supports instant one-tap `Undo`.
+3. **Zero Hallucinated Finance** — A deterministic calculation engine owns the math; AI is strictly responsible for understanding intent, explaining real numbers, and guiding better habits.
+4. **Built for Real Life** — Works seamlessly offline in dual mode, supports both **INR (`₹`)** and **USD (`$`)**, and upgrades cleanly when connected to a live Gemini backend and Supabase cloud database.
+
+---
+
+## Tech Stack Overview
+
+| Layer | Technology |
+|---|---|
+| **Mobile App** | React Native `0.88`, Expo `SDK 58`, React Navigation (Stack + Bottom Tabs) |
+| **Motion & Feedback** | Pure React Native `Animated` API, `expo-linear-gradient`, `expo-haptics` |
+| **Voice & Alerts** | `expo-speech` (TTS), Android Keyboard STT, `expo-notifications` (Local OS Schedules) |
+| **Backend API** | Node.js, Express, REST APIs, `multer@2.x`, `pdf-parse`, `cors`, `dotenv` |
+| **AI Orchestration** | Google Gemini REST API (server-side only) + Grounded Local Fallback Engine |
+| **Database & Storage** | Supabase (Auth, PostgreSQL with Row Level Security, Storage) + `AsyncStorage` |
+| **Packaging & Delivery** | Expo EAS Build (Standalone Android APK) |
+
+---
+
+## Security & Privacy
+
+- **No Client-Side Secrets:** `GEMINI_API_KEY` and `SUPABASE_SERVICE_ROLE_KEY` never ship inside the mobile app or repository.
+- **Row Level Security (RLS):** Every table in `supabase/schema.sql` restricts reads and writes strictly to `auth.uid() = user_id`.
+- **Permission-First AI:** Budgets, goals, income, and transactions are never modified silently — explicit user approval is required every time.
+- **Clean Dependency Tree:** Backend upgraded to `multer@2.x` with **0 known npm vulnerabilities**.
+
+---
+
+## Roadmap
+
+- [ ] iOS TestFlight release & cross-platform verification
+- [ ] Full real-time Supabase bidirectional sync (beyond auth & schema)
+- [ ] OCR extraction for scanned/image-based bank statement PDFs
+- [ ] On-device speech-to-text microphone button & additional regional languages
+- [ ] Biometric app lock (`expo-local-authentication`) for extra privacy
+
+---
+
+## License & Author
+
+Released under the [MIT License](./LICENSE).
+
+Originally built for the **Humanity Founders Hackathon** by **[Ashutosh Kumar](https://github.com/aashutoshkumarr)**.
+
 <p align="center">
-  Built with care by <strong>Ashutosh Kumar</strong> · <em>Nemo AI — Your Money, Understood.</em>
+  <em>Nemo AI — Your Money, Understood.</em><br/>
+  <sub>If you found this project inspiring, consider giving it a ⭐ on GitHub!</sub>
 </p>
