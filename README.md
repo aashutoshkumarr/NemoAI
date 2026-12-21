@@ -18,6 +18,18 @@
   <img alt="Expo Doctor" src="https://img.shields.io/badge/Expo%20Doctor-20%2F20%20Passed-1D8F6E?style=for-the-badge" />
 </p>
 
+<p align="center">
+  <a href="#why-nemo-ai-stands-out"><strong>Overview</strong></a> ·
+  <a href="#-try-asking-nemo-interactive"><strong>Try Asking Nemo</strong></a> ·
+  <a href="#-screen-by-screen-explorer"><strong>Explore Screens</strong></a> ·
+  <a href="#system-architecture"><strong>Architecture</strong></a> ·
+  <a href="#quick-start"><strong>Quick Start</strong></a> ·
+  <a href="#-frequently-asked-questions"><strong>FAQ</strong></a>
+</p>
+
+> [!TIP]
+> **Works immediately with zero setup keys!** Nemo AI ships in an offline-first dual mode with realistic seed data, instant demo access, and a grounded local AI engine — plug in `GEMINI_API_KEY` or Supabase anytime to go live in the cloud.
+
 ---
 
 ## Visual Identity & Companion
@@ -270,6 +282,152 @@ eas build --platform android --profile preview
 - [ ] OCR extraction for scanned/image-based bank statement PDFs
 - [ ] On-device speech-to-text microphone button & additional regional languages
 - [ ] Biometric app lock (`expo-local-authentication`) for extra privacy
+
+---
+
+## ⚡ Try Asking Nemo (Interactive)
+
+Click any prompt below to preview how Nemo responds using **real recorded numbers** and **permission-first action cards**:
+
+<details>
+  <summary><strong>1. “Eating out ka budget ₹3,000 kar do”</strong> &nbsp;<sub>(Hinglish Budget Action)</sub></summary>
+
+  <br/>
+
+  **Nemo says:**
+  > Great move! I can update your **Food** budget to **₹3,000**. Frees up **₹3,000/month** toward your savings goals. Please tap **Confirm** below before I apply this change.
+
+  **Action Card Rendered:**
+  | BEFORE | PROPOSED |
+  | :---: | :---: |
+  | `₹6,000` | **`₹3,000`** |
+
+  - Tap **`Confirm & Apply`** → atomic update + Confetti burst + haptic feedback
+  - Tap **`Undo`** → immediately restores `₹6,000`
+  - Tap **`View updated Plans →`** → jumps straight to the updated budget bar
+</details>
+
+<details>
+  <summary><strong>2. “How much am I spending on subscriptions?”</strong> &nbsp;<sub>(Grounded Q&amp;A + Follow-Up Memory)</sub></summary>
+
+  <br/>
+
+  **Nemo says:**
+  > You have **2 recurring subscriptions** totaling **₹998/month** (₹11,976/year):
+  > - Netflix Standard Plan: **₹649**
+  > - Spotify & Cloud Storage: **₹349**
+  >
+  > Want me to set a tighter monthly Subscriptions budget?
+
+  **Follow-up test:** Reply *“Lower that budget to 800”* — Nemo resolves *“that”* to **Subscriptions** automatically from conversation memory and renders a confirmation card!
+</details>
+
+<details>
+  <summary><strong>3. “Nemo, meri salary aaj receive hui hai”</strong> &nbsp;<sub>(Smart Income Logging Without Repeating Numbers)</sub></summary>
+
+  <br/>
+
+  Even without typing the amount, Nemo pulls your saved monthly salary (`₹75,000`) from your profile and prepares a confirmation card:
+  > Adds **+₹75,000** to your monthly inflow and recalculates your safe-to-spend balance.
+
+  Tap **`Confirm & Apply`** to record it live in Activity & update Home immediately.
+</details>
+
+<details>
+  <summary><strong>4. “How can I reduce my monthly expenses?”</strong> &nbsp;<sub>(Actionable Coaching)</sub></summary>
+
+  <br/>
+
+  **Nemo says:**
+  > Your biggest flexible spending areas are:
+  > - Shopping: **₹3,200**
+  > - Food: **₹2,650**
+  > - Subscriptions: **₹998**
+  >
+  > Trimming just **20%** saves **₹1,370/month** (**₹16,440/year**)!
+</details>
+
+<details>
+  <summary><strong>5. “Mujhe ₹20,000 save karne hain. Help me plan.”</strong> &nbsp;<sub>(Smart Goal Creation)</sub></summary>
+
+  <br/>
+
+  **Nemo calculates a realistic plan:**
+  - **3 months:** `₹6,667/month`
+  - **4 months:** `₹5,000/month`
+
+  Shows a `Create Savings Goal` confirmation card — approve once and it appears instantly inside **Plans & Goals**.
+</details>
+
+---
+
+## 📱 Screen-by-Screen Explorer
+
+<details>
+  <summary><strong>Onboarding &amp; Auth (Splash · Login · Signup · Voice Onboarding)</strong></summary>
+
+  - **Splash Screen** — Animated Nemo mascot, *“Your Money, Understood.”*, **Get Started**, **Sign in**, and **Explore Instant Demo** for zero-friction evaluation.
+  - **Quick Profile (Signup/Login)** — Email authentication (Supabase-ready + local persistence), name, age, employment status, and occupation.
+  - **Voice-First Financial Onboarding** — 7 guided spoken questions (`expo-speech`, mute toggle), natural English/Hinglish answer parsing, auto-saved progress draft, Pay Frequency, Monthly Debt & EMI, multi-select Goals & Challenges, optional **Direct PDF Bank Statement Upload**, and full Review & Edit.
+</details>
+
+<details>
+  <summary><strong>Home Dashboard (12 Modules + Animated Health Ring)</strong></summary>
+
+  - **Shimmer Hero Card** with smooth count-up balance, `ACTUAL` / `CALCULATED` / `EST.` badges, and glowing **`HealthScoreRing`**.
+  - **Explainable Health Breakdown Modal** — tap the ring to see exact points for **Savings Rate**, **Debt-to-Income**, **Budget Discipline**, plus **Emergency Runway (months)** and a one-tap *Ask Nemo How to Improve →* button.
+  - **Daily Money Pulse** — real week-over-week spending comparison (*“₹650 less on Food this week”*).
+  - **7-Day Spending Bar Chart**, **Cash Flow & Net Worth**, **Spending Breakdown**, **Monthly Budget**, **Savings Goals**, **Recurring Subscriptions**, **Next Bill Reminder**, **Recent Activity**, and a floating **Talk to Nemo** button.
+</details>
+
+<details>
+  <summary><strong>Activity &amp; Bank Statement PDF Sync</strong></summary>
+
+  - **Activity Tab** — Full income/expense CRUD, search, type filter (`All` / `Expenses` / `Income`), time-period filter (`7D` / `30D` / `All`), payment frequencies, **`Subscriptions`** category, and one-tap native **CSV Export**.
+  - **Bank Statement PDF** — Pick any PDF (`expo-document-picker`), view processing state, normalize both `DD/MM/YYYY` & `MM/DD/YYYY` dates, inspect the **Extracted Financial Summary** (`INCOME` / `EXPENSES` / `NET`), edit categories inline, and batch-import into the live ledger.
+</details>
+
+<details>
+  <summary><strong>Nemo AI Companion &amp; Multi-Thread History</strong></summary>
+
+  - Living **Nemo Mascot** with 5 moods (`happy`, `thoughtful`, `encouraging`, `listening`, `speaking`), pulsing voice ring, and spring tap-to-react bounce.
+  - Spoken voice replies (`expo-speech`) with replay per message and global mute toggle.
+  - **Multi-Conversation History Modal** — view, resume, start new, and delete chat threads.
+  - Permission-first **Action Confirmation Cards** with **Confetti Burst** and atomic **`Undo`**.
+</details>
+
+<details>
+  <summary><strong>Plans, Smart Tools &amp; Profile / Settings</strong></summary>
+
+  - **Can I Afford This?** — Impulse-buy guard showing instant verdict (`Go for it` / `Think twice` / `Better to wait`), post-purchase daily allowance, goal delay in days, **`Skip & Save`** (adds straight to goal + confetti!), and **`Buy & Log`**.
+  - **Smart Savings Coach & What-If Simulator** — Target/timeline planning + quick cut-back simulation (`+extra/year`, updated savings rate, months saved).
+  - **Goals & Bill Reminders** — Contribution tracking, deadlines, completion toggles.
+  - **Profile & Settings** — Live **`INR (₹) ↔ USD ($)`** currency switch, profile & financial info editor, **Share Financial Summary Report**, Privacy overview, **OS-level `expo-notifications`** schedules with **`Send Test Alert (3s)`**, and backend health diagnostics.
+</details>
+
+---
+
+## ❓ Frequently Asked Questions
+
+<details>
+  <summary><strong>Does Nemo AI work without API keys or internet?</strong></summary>
+  Yes! By default it runs on <code>AsyncStorage</code> persistence and a grounded deterministic local AI engine. Adding <code>GEMINI_API_KEY</code> (on the Node.js backend only) or Supabase credentials unlocks live cloud AI and PostgreSQL sync automatically.
+</details>
+
+<details>
+  <summary><strong>How do you prevent the AI from hallucinating financial numbers?</strong></summary>
+  Every calculation (balance, safe-to-spend, daily allowance, health score, runway, and week-over-week comparisons) runs in pure deterministic code (<code>financeService.js</code> &amp; <code>financeEngine.js</code>). The AI only receives computed real context and explains those exact figures — asking clarifying questions whenever data is missing.
+</details>
+
+<details>
+  <summary><strong>Are API keys safe in the Android APK?</strong></summary>
+  Yes. Secret keys (<code>GEMINI_API_KEY</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>) live exclusively inside <code>backend/.env</code> (gitignored) and are never bundled into the mobile app.
+</details>
+
+<details>
+  <summary><strong>How do I replace the Nemo mascot character?</strong></summary>
+  Replace a single file — <code>assets/mascot/nemo.png</code> — and every screen (Splash, Login, Onboarding, Dashboard, Chat, Profile) updates automatically.
+</details>
 
 ---
 
