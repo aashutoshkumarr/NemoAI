@@ -16,6 +16,7 @@
   <img alt="Gemini AI" src="https://img.shields.io/badge/Gemini%20AI-Backend%20Only-E07A5F?style=for-the-badge&logo=googlegemini&logoColor=white" />
   <img alt="Supabase" src="https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" />
   <img alt="Expo Doctor" src="https://img.shields.io/badge/Expo%20Doctor-20%2F20%20Passed-1D8F6E?style=for-the-badge" />
+  <a href="https://github.com/aashutoshkumarr/NemoAI/actions/workflows/ci.yml"><img alt="CI Status" src="https://github.com/aashutoshkumarr/NemoAI/actions/workflows/ci.yml/badge.svg?style=for-the-badge" /></a>
 </p>
 
 <p align="center">
